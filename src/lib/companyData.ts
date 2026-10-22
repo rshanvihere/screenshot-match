@@ -63,8 +63,21 @@ export function splitItems(text: string): string[] {
 
 export function titleCaseFromCode(code: string): string {
   const special: Record<string, string> = {
-    ceo: "CEO", url: "URL", esg: "ESG", tam: "TAM", sam: "SAM", som: "SOM", ai: "AI", ml: "ML",
-    csr: "CSR", cac: "CAC", ltv: "LTV", yoy: "YoY", r: "R", d: "D", esops: "ESOPs",
+    ceo: "CEO",
+    url: "URL",
+    esg: "ESG",
+    tam: "TAM",
+    sam: "SAM",
+    som: "SOM",
+    ai: "AI",
+    ml: "ML",
+    csr: "CSR",
+    cac: "CAC",
+    ltv: "LTV",
+    yoy: "YoY",
+    r: "R",
+    d: "D",
+    esops: "ESOPs",
   };
   return code
     .split("_")
@@ -101,7 +114,8 @@ export function isNullish(v: unknown): boolean {
 
 function toCompanyType(v: unknown): CompanyType {
   const s = asString(v);
-  return (COMPANY_TYPES.find((t) => t.toLowerCase() === s.toLowerCase()) ?? "Regular") as CompanyType;
+  return (COMPANY_TYPES.find((t) => t.toLowerCase() === s.toLowerCase()) ??
+    "Regular") as CompanyType;
 }
 
 export function normalizeCompanySummary(shortJson: unknown, companyId = 0): CompanySummary {
@@ -121,7 +135,11 @@ export function normalizeCompanySummary(shortJson: unknown, companyId = 0): Comp
   };
 }
 
-export function normalizeCompanyProfile(fullJson: unknown, shortJson: unknown, companyId = 0): CompanyProfile {
+export function normalizeCompanyProfile(
+  fullJson: unknown,
+  shortJson: unknown,
+  companyId = 0,
+): CompanyProfile {
   const full = asRecord(fullJson);
   const summary = normalizeCompanySummary({ ...asRecord(shortJson) }, companyId);
   const fields: Record<string, string> = {};

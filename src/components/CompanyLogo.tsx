@@ -11,16 +11,40 @@ function domainOf(url?: string) {
   }
 }
 
-export function CompanyLogo({ name, logoUrl, websiteUrl, className }: { name: string; logoUrl?: string; websiteUrl?: string; className?: string }) {
+export function CompanyLogo({
+  name,
+  logoUrl,
+  websiteUrl,
+  className,
+}: {
+  name: string;
+  logoUrl?: string;
+  websiteUrl?: string;
+  className?: string;
+}) {
   const domain = domainOf(websiteUrl);
-  const sources = [LOGO_KEY && domain ? `https://img.logo.dev/${domain}?token=${LOGO_KEY}&size=128` : "", logoUrl ?? ""].filter(Boolean);
+  const sources = [
+    LOGO_KEY && domain ? `https://img.logo.dev/${domain}?token=${LOGO_KEY}&size=128` : "",
+    logoUrl ?? "",
+  ].filter(Boolean);
   const [idx, setIdx] = useState(0);
   const src = sources[idx];
 
   return (
-    <div className={cn("flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-card", className)}>
+    <div
+      className={cn(
+        "flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-card",
+        className,
+      )}
+    >
       {src ? (
-        <img src={src} alt={`${name} logo`} className="size-full object-contain p-1.5" onError={() => setIdx((i) => i + 1)} loading="lazy" />
+        <img
+          src={src}
+          alt={`${name} logo`}
+          className="size-full object-contain p-1.5"
+          onError={() => setIdx((i) => i + 1)}
+          loading="lazy"
+        />
       ) : (
         <span className="font-heading text-lg font-semibold text-primary">{name.charAt(0)}</span>
       )}

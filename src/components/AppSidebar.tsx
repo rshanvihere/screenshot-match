@@ -1,8 +1,16 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Building2, GraduationCap, LayoutGrid } from "lucide-react";
 import {
-  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
-  SidebarMenu, SidebarMenuButton, SidebarMenuItem,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { COLLEGE_SHORT } from "@/lib/college";
 
@@ -17,8 +25,12 @@ export function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b">
         <div className="flex items-center gap-2 px-1 py-1.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary font-heading text-xs font-bold text-primary-foreground">{COLLEGE_SHORT}</span>
-          <span className="truncate font-heading text-sm font-semibold group-data-[collapsible=icon]:hidden">Placement Hub</span>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary font-heading text-xs font-bold text-primary-foreground">
+            {COLLEGE_SHORT}
+          </span>
+          <span className="truncate font-heading text-sm font-semibold group-data-[collapsible=icon]:hidden">
+            Placement Hub
+          </span>
         </div>
       </SidebarHeader>
       <SidebarContent>

@@ -28,7 +28,9 @@ function AppLayout() {
           <header className="sticky top-0 z-30 flex h-12 items-center gap-2 border-b bg-card px-3">
             <SidebarTrigger />
             <nav className="flex min-w-0 items-center gap-1 text-sm text-muted-foreground">
-              <Link to="/" className="hover:text-foreground">Companies</Link>
+              <Link to="/" className="hover:text-foreground">
+                Companies
+              </Link>
               <ChevronRight className="size-3.5 shrink-0" />
               <span className="truncate">{selected?.companyName ?? "…"}</span>
               <ChevronRight className="size-3.5 shrink-0" />
@@ -36,7 +38,11 @@ function AppLayout() {
             </nav>
           </header>
           <main className="flex-1">
-            {hydrated && selected ? <Outlet /> : <div className="p-6 text-sm text-muted-foreground">Loading…</div>}
+            {hydrated && selected ? (
+              <Outlet />
+            ) : (
+              <div className="p-6 text-sm text-muted-foreground">Loading…</div>
+            )}
           </main>
         </div>
       </div>

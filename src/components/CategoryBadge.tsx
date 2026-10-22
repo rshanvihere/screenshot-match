@@ -8,5 +8,11 @@ export const CATEGORY_CLASS: Record<CompanyType, string> = {
 };
 
 export function CategoryBadge({ type }: { type: CompanyType }) {
-  return <span className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${CATEGORY_CLASS[type]}`}>{type}</span>;
+  return (
+    <span
+      className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${CATEGORY_CLASS[type]}`}
+    >
+      {type}
+    </span>
+  );
 }
