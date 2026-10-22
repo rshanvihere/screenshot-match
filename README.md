@@ -22,3 +22,13 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Phase 2 — Supabase
+
+Paste `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` into `.env`, then `npm install && npm run dev`.
+
+- `.env.example` is committed with empty placeholders; `.env` is gitignored — filling it is the only manual step.
+- All company data is read from a single table, `public.company_json` (`short_json` for cards, `full_json` for the 22 intelligence sections). No other company tables are queried.
+- Skill cards and 10-level roadmaps are assembled from `public.company_skill_levels`, `public.skill_set_master`, `public.proficiency_levels`, and `public.skill_set_topics`.
+- Access is read-only via the anon key; there is no auth or login anywhere in the app.
+- `src/data/seedCompanies.ts` and `src/data/skillTopics.ts` are kept as a documented Phase 1 fallback only — the live render path no longer imports them.

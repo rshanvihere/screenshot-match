@@ -1,11 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { SEED_COMPANIES } from "@/data/seedCompanies";
 import {
-  normalizeCompanyProfile,
-  normalizeDashboardSkills,
-  type CompanyProfile,
-  type DashboardSkill,
-} from "@/lib/companyData";
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 export const STORAGE_KEY = "selected-company";
 
@@ -18,15 +19,15 @@ export interface SelectedCompany {
 interface Ctx {
   hydrated: boolean;
   selected: SelectedCompany | null;
-  profile: CompanyProfile | null;
-  skills: DashboardSkill[];
   selectCompany: (c: SelectedCompany) => void;
 }
 
 const CompanyContext = createContext<Ctx | null>(null);
 
-export function findSeed(id: number) {
-  return SEED_COMPANIES.find((c) => c.company_id === id);
+function isValidSelection(value: unknown): value is SelectedCompany {
+  if (!value || typeof value !== "object") return false;
+  const v = value as SelectedCompany;
+  return Number.isFinite(v.companyId) && typeof v.companyName === "string";
 }
 
 export function CompanyProvider({ children }: { children: ReactNode }) {
@@ -37,8 +38,8 @@ export function CompanyProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as SelectedCompany;
-        if (findSeed(parsed.companyId)) setSelected(parsed);
+        const parsed: unknown = JSON.parse(raw);
+        if (isValidSelection(parsed)) setSelected(parsed);
       }
     } catch {
       /* ignore corrupt storage */
@@ -51,16 +52,10 @@ export function CompanyProvider({ children }: { children: ReactNode }) {
     setSelected(c);
   }, []);
 
-  const value = useMemo<Ctx>(() => {
-    const seed = selected ? findSeed(selected.companyId) : undefined;
-    return {
-      hydrated,
-      selected,
-      profile: seed ? normalizeCompanyProfile(seed.full_json, seed.short_json, seed.company_id) : null,
-      skills: seed ? normalizeDashboardSkills(seed.skill_levels) : [],
-      selectCompany,
-    };
-  }, [hydrated, selected, selectCompany]);
+  const value = useMemo<Ctx>(
+    () => ({ hydrated, selected, selectCompany }),
+    [hydrated, selected, selectCompany],
+  );
 
   return <CompanyContext.Provider value={value}>{children}</CompanyContext.Provider>;
 }
